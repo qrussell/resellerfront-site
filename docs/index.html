@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-version="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResellerFront – A website for every reseller</title>
+<meta name="description" content="A WordPress plugin for white label businesses. Every reseller gets a website with their own name, design and prices, and you do the work behind the counter.">
+<link rel="canonical" href="https://resellerfront.cielocloud.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://resellerfront.cielocloud.org/">
+<meta property="og:title" content="ResellerFront – A website for every reseller">
+<meta property="og:description" content="A WordPress plugin for white label businesses. Every reseller gets their own website, and you do the work behind the counter.">
+<meta property="og:image" content="https://resellerfront.cielocloud.org/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c6351d'/%3E%3Cpath d='M6 7h20v8a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 6 15z' fill='%23fff'/%3E%3Cpath d='M12.67 7h6.66v8a3.33 3.33 0 0 1-6.66 0z' fill='%23ffc94a'/%3E%3Cpath d='M8 21h16v5H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" id="themeColorMeta" content="#17121f">
+<script>
+(function () {
+  var d = document.documentElement, K = 'rf-theme', ok = /^(light|dark|auto)$/;
+  var q = new URLSearchParams(location.search), u = (q.get('theme') || q.get('igp_scheme') || '').toLowerCase(), s;
+  try { s = localStorage.getItem(K); } catch (e) {}
+  var mq = matchMedia('(prefers-color-scheme: dark)'), mode = 'auto';
+  function apply(m) {
+    if (!ok.test(m)) return false; mode = m;
+    var t = m === 'auto' ? (mq.matches ? 'dark' : 'light') : m;
+    d.classList.remove('light', 'dark'); d.classList.add(t);
+    d.setAttribute('data-theme', t); d.style.colorScheme = t;
+    var mc = document.getElementById('themeColorMeta');
+    if (mc) mc.content = t === 'dark' ? '#17121f' : '#e6e4ed';
+    document.dispatchEvent(new CustomEvent('gp:theme', { detail: { mode: m, scheme: t } }));
+    return true;
+  }
+  apply(ok.test(u) ? u : (ok.test(s) ? s : 'auto'));
+  mq.addEventListener('change', function () { if (mode === 'auto') apply('auto'); });
+  window.gpTheme = { get: function () { return mode; },
+    set: function (m) { if (apply(m)) { try { localStorage.setItem(K, m); } catch (e) {} } } };
+  if (window.parent !== window) {
+    d.classList.add('embedded');
+    addEventListener('message', function (e) {
+      if (e.source === window.parent && e.data && e.data.type === 'igp:scheme') apply(e.data.scheme);
+    });
+  }
+  addEventListener('igp:scheme', function (e) { if (e.detail) apply(e.detail.scheme); });
+  d.classList.add('rf-js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--rf-bg:#17121f;--rf-band:#1e1828;--rf-card:#282033;--rf-ink:#f3eff8;--rf-soft:#bdb3cb;--rf-line:#40364f;--rf-line2:#85799a;--rf-acc:var(--igp-accent,#ff8a6e);--rf-btn:#c6351d;--rf-pro:#ffc94a;--rf-proink:#2b1d00;--rf-protext:#ffd166;--rf-free:#8fd6c2;--rf-shadow:0 18px 40px rgba(0,0,0,.4);--rf-good:#8fd6c2;--rf-goodbg:#1d3b37;--rf-wait:#ffd166;--rf-waitbg:#453514;color-scheme:dark}
+html.light,html[data-theme="light"]{--rf-bg:#e6e4ed;--rf-band:#dad7e4;--rf-card:#fff;--rf-ink:#221a2e;--rf-soft:#574d66;--rf-line:#c9c4d6;--rf-line2:#7d738d;--rf-acc:var(--igp-accent,#b32c15);--rf-protext:#704c00;--rf-free:#175f50;--rf-shadow:0 16px 34px rgba(42,28,66,.16);--rf-good:#175f50;--rf-goodbg:#d8efe8;--rf-wait:#704c00;--rf-waitbg:#ffebb8;color-scheme:light}
+body{margin:0;background:var(--rf-bg);color:var(--rf-ink);font-family:'Instrument Sans',system-ui,sans-serif}
+main,.site-header,.rf-foot{font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;color:var(--rf-ink);-webkit-text-size-adjust:100%}
+main *,.site-header,.site-header *,.rf-foot *{box-sizing:border-box}
+main{padding:1px 0;background:var(--rf-bg);overflow-wrap:break-word}
+main h1,main h2,main h3{font-family:'Gabarito','Instrument Sans',system-ui,sans-serif;color:var(--rf-ink);line-height:1.08;margin:0;text-wrap:balance}
+main h2{font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.015em}
+main h3{font-size:21px;font-weight:700;line-height:1.25}
+main p,main li,main dd,main dt,main td,main th{font-family:inherit;color:inherit}
+main p{margin:0}
+main a,.rf-foot a{color:var(--rf-acc);text-underline-offset:3px}
+main :focus-visible,.site-header :focus-visible,.rf-foot :focus-visible{outline:3px solid var(--rf-acc);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:99;background:#fff;color:#221a2e;padding:10px 16px}
+.skip-link:focus{left:8px;top:8px}
+main [hidden]{display:none!important}
+.rf-hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rf-w{width:min(1160px,100% - 40px);margin-inline:auto}
+.rf-sec{padding:clamp(60px,9vw,112px) 0}
+.rf-band{background:var(--rf-band)}
+.rf-lead{font-size:clamp(17px,2vw,20px);color:var(--rf-soft);max-width:60ch;margin-top:16px!important}
+.rf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid transparent;font:600 16px/1.25 'Instrument Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+main a.rf-btn,main button.rf-btn,.site-header a.rf-btn{background:var(--rf-btn);color:#fff}
+main a.rf-btn:hover,main button.rf-btn:hover,.site-header a.rf-btn:hover{background:#a82a14}
+main a.rf-btn.rf-line,main button.rf-btn.rf-line{background:transparent;color:var(--rf-ink);border-color:var(--rf-line2)}
+main a.rf-btn.rf-line:hover,main button.rf-btn.rf-line:hover{border-color:var(--rf-ink);background:transparent}
+.rf-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rf-tag{display:inline-block;font:700 13px/1 'Instrument Sans',system-ui,sans-serif;padding:5px 9px;border-radius:6px;vertical-align:middle;white-space:nowrap}
+.rf-tag.rf-p{background:var(--rf-pro);color:var(--rf-proink)}
+.rf-tag.rf-f{border:1px solid currentColor;color:var(--rf-free);padding:4px 8px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px max(20px,calc((100% - 1160px)/2));background:color-mix(in srgb,var(--rf-bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rf-line)}
+.brand{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rf-ink);text-decoration:none;font:700 21px/36px 'Gabarito',system-ui,sans-serif}
+.brand svg{width:32px;height:32px;vertical-align:middle;margin-right:9px;position:relative;top:-1px}
+#site-nav{display:flex;gap:2px}
+#site-nav a{color:var(--rf-soft);text-decoration:none;font-weight:500;font-size:15px;padding:6px 10px;border-radius:8px}
+#site-nav a:hover{color:var(--rf-ink)}
+#site-nav a[aria-current]{color:var(--rf-ink);box-shadow:inset 0 -3px 0 var(--rf-acc);border-radius:0}
+.rf-hacts{display:flex;gap:8px;align-items:center}
+.rf-ico{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rf-line2);border-radius:9px;background:transparent;color:var(--rf-ink);padding:0;cursor:pointer}
+.rf-ico svg{width:19px;height:19px}
+.site-header [aria-controls="site-nav"]{display:none;width:36px;height:36px}
+.rf-ico .rf-x,[aria-expanded="true"] .rf-m{display:none}
+[aria-expanded="true"] .rf-x{display:block}
+.rf-theme svg{display:none}.rf-theme[data-mode="auto"] .rf-a,.rf-theme[data-mode="light"] .rf-l,.rf-theme[data-mode="dark"] .rf-d{display:block}
+html:not(.rf-js) .rf-theme,html.embedded .rf-theme,html.igp-embedded .rf-theme{display:none}
+main section{scroll-margin-top:80px}
+@media (max-width:860px){
+  .site-header{position:relative}
+  #site-nav{display:none;order:3;flex-basis:100%;flex-direction:column}
+  .site-header.nav-open #site-nav{display:flex}
+  #site-nav a{font-size:16px;min-height:44px;display:flex;align-items:center}
+  .site-header [aria-controls="site-nav"]{display:inline-flex}
+  main section{scroll-margin-top:16px}
+}
+html:not(.rf-js) .site-header [aria-controls="site-nav"]{display:none}
+@media (max-width:860px){html:not(.rf-js) #site-nav{display:flex;flex-direction:row;flex-wrap:wrap}}
+
+/* Hero: a shopfront */
+.hero{padding:clamp(40px,6vw,76px) 0 0}
+.rf-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.hero h1{font-size:clamp(46px,8.6vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.92}
+.rf-tagl{font:500 clamp(21px,2.6vw,29px)/1.25 'Gabarito',system-ui,sans-serif!important;text-wrap:balance}
+.rf-intro .rf-lead{font-size:17px;margin-top:12px!important}
+.rf-street{margin-top:clamp(34px,5vw,56px);--s1:#a8401f;--s2:#f4e3d8}
+.rf-street:has(#rf-s2:checked){--s1:#1d1d1b;--s2:#f2b705}
+.rf-street:has(#rf-s3:checked){--s1:#f0644b;--s2:#ffe9df}
+.rf-street:has(#rf-s4:checked){--s1:#1f3a30;--s2:#b4dc2d}
+.rf-signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;margin:0 0 14px;padding:0;min-width:0}
+.rf-signs legend{padding:0;margin-bottom:10px;font-weight:600;color:var(--rf-soft)}
+.rf-pick{position:relative}
+.rf-pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rf-signs label{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;border:2px solid var(--rf-line);border-radius:10px;background:var(--rf-card);font:600 17px/1.2 'Gabarito',system-ui,sans-serif;color:var(--rf-ink)}
+.rf-signs label i{flex:none;width:18px;height:18px;border-radius:5px;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);border:1px solid var(--rf-line2)}
+.rf-signs input:hover+label{border-color:var(--rf-line2)}
+.rf-signs input:checked+label{border-color:var(--rf-ink);box-shadow:inset 0 0 0 1px var(--rf-ink)}
+.rf-signs input:focus-visible+label{outline:3px solid var(--rf-acc);outline-offset:3px}
+.rf-awnw{position:relative;z-index:2;filter:drop-shadow(0 3px 5px rgba(20,10,30,.35))}
+.rf-awn{height:74px;margin:0 -12px;background:repeating-linear-gradient(90deg,var(--s1) 0 40px,var(--s2) 40px 80px);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle 20px at 50% 0,#000 97%,transparent) bottom left/40px 20px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle 20px at 50% 0,#000 97%,transparent) bottom left/40px 20px repeat-x}
+.rf-pane{position:relative;margin-top:-22px;border:10px solid var(--rf-card);border-top-width:22px;background:var(--rf-card);box-shadow:var(--rf-shadow);aspect-ratio:1440/900;overflow:hidden}
+.rf-pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.rf-street:not(:has(#rf-s2:checked,#rf-s3:checked,#rf-s4:checked)) .rf-pane img:nth-child(1),.rf-street:has(#rf-s2:checked) .rf-pane img:nth-child(2),.rf-street:has(#rf-s3:checked) .rf-pane img:nth-child(3),.rf-street:has(#rf-s4:checked) .rf-pane img:nth-child(4){opacity:1;visibility:visible}
+.rf-back{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:baseline;background:#120d19;color:#f3eff8;padding:22px 28px;border-radius:0 0 14px 14px}
+.rf-back b{font:700 21px/1.25 'Gabarito',system-ui,sans-serif}
+.rf-back p{color:#cfc6db}
+
+/* How it works */
+.rf-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:44px 0 0;padding:0;list-style:none;border-top:3px solid var(--rf-ink)}
+.rf-three li{padding:22px 28px 4px 0}
+.rf-three li+li{padding-left:28px;border-left:1px solid var(--rf-line)}
+.rf-three p{color:var(--rf-soft);margin-top:8px}
+
+/* Segmented control */
+.rf-seg{display:inline-flex;flex-wrap:wrap;border:0;margin:0;padding:4px;gap:4px;border-radius:12px;background:var(--rf-card);box-shadow:inset 0 0 0 1px var(--rf-line);min-width:0}
+.rf-seg label{display:flex;align-items:center;min-height:40px;padding:6px 18px;border-radius:9px;font-weight:600;color:var(--rf-soft)}
+.rf-seg input:checked+label{background:var(--rf-ink);color:var(--rf-bg)}
+.rf-seg .rf-pick input:focus-visible+label{outline:3px solid var(--rf-acc);outline-offset:2px}
+.rf-head{display:flex;flex-wrap:wrap;gap:22px 40px;justify-content:space-between;align-items:end}
+.rf-head>div{min-width:0;flex:1 1 420px}
+
+/* One order, three views */
+.rf-order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:38px;align-items:stretch}
+.rf-view{background:var(--rf-card);border-radius:14px;box-shadow:var(--rf-shadow);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.rf-view>header{padding:14px 20px;border-bottom:1px solid var(--rf-line)}
+.rf-view:nth-child(1)>header{border-top:8px solid #a8401f}.rf-view:nth-child(2)>header{border-top:8px solid #f0a08a}.rf-view:nth-child(3)>header{border-top:8px solid #6d5f86}
+.rf-view>header p{color:var(--rf-soft);font-size:15px}
+.rf-vb{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:14px}
+.rf-vb dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:16px}
+.rf-vb dt{color:var(--rf-soft)}.rf-vb dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.rf-vb .rf-btn{width:100%;margin-top:auto}
+.rf-vb button:disabled{opacity:1;background:transparent!important;color:var(--rf-soft)!important;border:2px dashed var(--rf-line2);cursor:default}
+.rf-f2{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px}
+main .rf-in{width:100%;min-height:46px;padding:8px 11px;border:1px solid var(--rf-line2);border-radius:9px;background:var(--rf-bg);color:var(--rf-ink);font:500 16px/1.3 'Instrument Sans',system-ui,sans-serif}
+.rf-lab{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.rf-state{display:inline-block;padding:4px 10px;border-radius:20px;font-weight:600;font-size:14px;background:var(--rf-goodbg);color:var(--rf-good)}
+.rf-state.rf-wait{background:var(--rf-waitbg);color:var(--rf-wait)}
+.rf-prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.rf-prog li{border-top:5px solid var(--rf-line);padding-top:6px;font-size:13px;line-height:1.25;color:var(--rf-soft)}
+.rf-prog li.rf-on{border-color:var(--rf-acc);color:var(--rf-ink);font-weight:600}
+.rf-pro{border-left:4px solid var(--rf-pro);padding:2px 0 2px 12px}
+#demo.rf-isfree .rf-pro{display:none}
+.rf-check{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:8px}
+.rf-check input{width:20px;height:20px;flex:none;accent-color:var(--rf-btn)}
+.rf-note{color:var(--rf-soft);font-size:15px;margin-top:20px!important}
+
+/* Features */
+.rf-group{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 48px;padding:36px 0;border-top:1px solid var(--rf-line)}
+.rf-head+.rf-group{margin-top:40px;border-top:3px solid var(--rf-ink)}
+.rf-group>h3{font-size:27px}
+.rf-fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;margin:0;padding:0;list-style:none}
+.rf-fl h4{font:700 18px/1.3 'Gabarito',system-ui,sans-serif;color:var(--rf-ink);margin:0 0 5px}
+.rf-fl h4 .rf-tag{margin-left:6px}
+.rf-fl p{color:var(--rf-soft);font-size:16px}
+#features:has(#rf-fp:checked) [data-k="pro"]{margin-top:40px;border-top:3px solid var(--rf-ink)}
+#features:has(#rf-ff:checked) [data-k="pro"],#features:has(#rf-fp:checked) [data-k="free"]{display:none}
+
+/* Screens */
+.rf-tour{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:32px;margin-top:40px;align-items:start}
+.rf-tabs{border:0;margin:0;padding:0;min-width:0;display:grid;gap:4px}
+.rf-tabs label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 14px;border-left:4px solid var(--rf-line);font-weight:600;line-height:1.3;color:var(--rf-soft)}
+.rf-tabs input:hover+label{color:var(--rf-ink)}
+.rf-tabs input:checked+label{border-color:var(--rf-acc);color:var(--rf-ink);background:var(--rf-card)}
+.rf-tabs input:focus-visible+label{outline:3px solid var(--rf-acc);outline-offset:-3px}
+.rf-shots figure{margin:0;display:none}
+.rf-shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rf-line);box-shadow:var(--rf-shadow);background:#fff}
+.rf-shots figcaption{color:var(--rf-soft);margin-top:14px;max-width:64ch}
+.rf-tour:has(#rf-t1:checked) .rf-g1,.rf-tour:has(#rf-t2:checked) .rf-g2,.rf-tour:has(#rf-t3:checked) .rf-g3,.rf-tour:has(#rf-t4:checked) .rf-g4,.rf-tour:has(#rf-t5:checked) .rf-g5,.rf-tour:has(#rf-t6:checked) .rf-g6,.rf-tour:has(#rf-t7:checked) .rf-g7,.rf-tour:has(#rf-t8:checked) .rf-g8,.rf-tour:has(#rf-t9:checked) .rf-g9{display:block}
+
+/* Pro */
+.rf-probox{border-top:10px solid var(--rf-pro)}
+.rf-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;background:var(--rf-card);border-radius:16px;box-shadow:var(--rf-shadow);padding:clamp(20px,3.4vw,40px);margin-top:40px}
+.rf-calc .rf-seg{background:var(--rf-bg);display:grid;width:100%}
+.rf-rows{display:grid;gap:18px;margin-top:22px}
+.rf-rng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.rf-rng output{font-weight:700;font-variant-numeric:tabular-nums}
+main input[type=range]{width:100%;height:28px;accent-color:var(--rf-btn);margin:0}
+.rf-rng input{grid-column:1/-1}
+.rf-flow{margin:0;padding:0;list-style:none;display:grid;gap:0;align-content:center}
+.rf-flow li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--rf-line);align-items:baseline}
+.rf-flow b{font:700 clamp(24px,3vw,32px)/1.1 'Gabarito',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rf-flow li:last-child{border-bottom:0}
+.rf-flow li.rf-big b{color:var(--rf-protext)}
+.rf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:52px}
+.rf-two p{color:var(--rf-soft);margin-top:8px}
+
+/* Pricing */
+.rf-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;margin-top:40px}
+.rf-plan{background:var(--rf-card);border-radius:16px;box-shadow:var(--rf-shadow);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;min-width:0}
+.rf-plan.rf-pp{border-top:10px solid var(--rf-pro)}
+.rf-plan.rf-ff{border-top:10px solid var(--rf-free)}
+.rf-plan h3{font-size:25px}
+.rf-sum{font:800 46px/1 'Gabarito',system-ui,sans-serif!important}
+.rf-sum small{font:500 17px/1.3 'Instrument Sans',system-ui,sans-serif;color:var(--rf-soft)}
+.rf-list{margin:0;padding:0 0 0 20px;color:var(--rf-soft)}.rf-list li{margin:5px 0}
+.rf-plan .rf-btn{margin-top:auto}
+.rf-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rf-tb th,.rf-tb td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rf-line);font-weight:500}
+.rf-tb td:last-child,.rf-tb th:last-child{text-align:right}
+.rf-tb thead th{font-size:15px;color:var(--rf-soft)}
+.rf-tb tr.rf-on{background:var(--rf-pro)}.rf-tb tr.rf-on>*{color:var(--rf-proink);font-weight:700}
+html:not(.rf-js) .rf-jsonly{display:none}
+
+/* Setup */
+.rf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;margin-top:40px}
+.rf-cols>*{min-width:0}
+.rf-steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.rf-steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--rf-line)}
+.rf-steps li::before{content:counter(s);font:700 20px/1.35 'Gabarito',system-ui,sans-serif;color:var(--rf-acc)}
+.rf-scroll{overflow-x:auto;margin-top:16px}
+.rf-scroll .rf-tb td:last-child,.rf-scroll .rf-tb th:last-child{text-align:left}
+.rf-scroll .rf-tb{min-width:470px}.rf-scroll .rf-tb td{font-size:16px}
+.rf-cols .rf-code+p{margin-top:14px}
+.rf-code{position:relative;margin-top:16px;background:#120d19;border-radius:12px;border:1px solid #40364f}
+.rf-code pre{margin:0;padding:18px 18px 20px;overflow-x:auto;color:#eee8f6;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rf-code>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-bottom:1px solid #40364f;color:#cfc6db;font-size:15px}
+main .rf-copy{min-height:36px;padding:4px 14px;border:1px solid #85799a;border-radius:8px;background:transparent;color:#fff;font:600 14px/1 'Instrument Sans',system-ui,sans-serif;cursor:pointer}
+main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.rf-cols p+p,.rf-cols h3+p{margin-top:10px}
+.rf-sofa{color:var(--rf-soft)}
+
+/* FAQ, end, footer */
+.rf-faq{margin-top:34px;border-top:3px solid var(--rf-ink);max-width:860px}
+.rf-faq details{border-bottom:1px solid var(--rf-line)}
+.rf-faq summary{cursor:pointer;padding:18px 36px 18px 0;font:700 19px/1.35 'Gabarito',system-ui,sans-serif;color:var(--rf-ink);position:relative;list-style:none}
+.rf-faq summary::-webkit-details-marker{display:none}
+.rf-faq summary::after{content:"";position:absolute;right:8px;top:25px;width:10px;height:10px;border:solid var(--rf-acc);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.rf-faq details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.rf-faq p{color:var(--rf-soft);padding-bottom:20px;max-width:68ch}
+.rf-end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:38px}
+.rf-foot{background:#120d19;color:#cfc6db;padding:44px 0;font-size:16px}
+.rf-foot .rf-w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+.rf-foot p{margin:0;color:#cfc6db}.rf-foot a{color:#fff}
+.rf-foot ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none}
+
+@media (max-width:980px){
+  .rf-order{grid-template-columns:minmax(0,1fr)}
+  .rf-tour,.rf-calc,.rf-price,.rf-group{grid-template-columns:minmax(0,1fr)}
+  .rf-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-group{gap:22px}
+}
+@media (max-width:760px){
+  .rf-intro,.rf-cols,.rf-two,.rf-end,.rf-fl{grid-template-columns:minmax(0,1fr)}
+  .rf-signs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-signs label{padding:8px 10px;font-size:16px}
+  .rf-three{grid-template-columns:minmax(0,1fr)}
+  .rf-three li,.rf-three li+li{padding:20px 0;border-left:0;border-bottom:1px solid var(--rf-line)}
+  .rf-pane{border-width:22px 6px 6px;aspect-ratio:1/1}
+  .rf-pane img{object-position:0 0}
+  .rf-back{grid-template-columns:minmax(0,1fr);padding:18px 20px}
+  .rf-awn{margin:0 -8px}
+  .rf-tabs{grid-template-columns:minmax(0,1fr)}
+  .rf-head>div{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){main *,.site-header *{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to the content</a>
+<header class="site-header">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#c6351d"/><path d="M6 7h20v8a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 6 15z" fill="#fff"/><path d="M12.67 7h6.66v8a3.33 3.33 0 0 1-6.66 0z" fill="#ffc94a"/><path d="M8 21h16v5H8z" fill="#fff"/></svg>ResellerFront</a>
+  <nav id="site-nav" aria-label="Sections">
+    <a href="#how">How it works</a><a href="#features">Features</a><a href="#pro">Pro</a><a href="#pricing">Pricing</a><a href="#setup">Setup</a><a href="#faq">Questions</a>
+  </nav>
+  <div class="rf-hacts">
+    <button type="button" class="rf-ico rf-theme" data-mode="auto" aria-label="Color mode: automatic"><svg class="rf-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><svg class="rf-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="rf-d" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    <a class="rf-ico" href="https://github.com/qrussell/resellerfront-core" target="_top" aria-label="ResellerFront on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>
+    <button type="button" class="rf-ico" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="rf-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="rf-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="rf-w">
+    <div class="rf-intro">
+      <h1>Reseller&shy;Front</h1>
+      <div>
+        <p class="rf-tagl">Every reseller gets a website of their own. You do the work behind the counter.</p>
+        <p class="rf-lead">A WordPress plugin for white label businesses: print, repairs, services, software, products.</p>
+        <div class="rf-acts"><a class="rf-btn" href="#get">Get ResellerFront</a><a class="rf-btn rf-line" href="#demo">Try an order</a></div>
+      </div>
+    </div>
+    <div class="rf-street">
+      <fieldset class="rf-signs"><legend>Four resellers, one catalog. Pick a shop.</legend>
+        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s1" checked><label for="rf-s1"><i style="--c1:#a8401f;--c2:#f4e3d8"></i>Maple &amp; Main</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s2"><label for="rf-s2"><i style="--c1:#1d1d1b;--c2:#f2b705"></i>Northside Signs</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s3"><label for="rf-s3"><i style="--c1:#f0644b;--c2:#ffe9df"></i>Bluebird</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s4"><label for="rf-s4"><i style="--c1:#1f3a30;--c2:#b4dc2d"></i>Volt Merch</label></div>
+      </fieldset>
+      <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
+      <div class="rf-pane">
+        <img src="assets/shop-maple.webp" width="1440" height="900" alt="Website of Maple &amp; Main, a made-up print shop: brick red, serif headings, a picture of business cards and a Request a quote button">
+        <img src="assets/shop-northside.webp" width="1440" height="900" alt="Website of Northside Signs: black and yellow, bold narrow headings and a roll-up banner" loading="lazy">
+        <img src="assets/shop-bluebird.webp" width="1440" height="900" alt="Website of Bluebird Stationery: coral, rounded shapes and notebooks" loading="lazy">
+        <img src="assets/shop-volt.webp" width="1440" height="900" alt="Website of Volt Merch: dark green with lime buttons and a tote bag" loading="lazy">
+      </div>
+      <div class="rf-back"><b>Behind the counter</b><p>Pressworks Trade prints the orders for all four. Their customers never read that name.</p></div>
+    </div>
+    <p class="rf-note">These are real ResellerFront websites. The businesses are made up.</p>
+  </div>
+</section>
+
+<section id="how" class="rf-sec">
+  <div class="rf-w">
+    <h2>One workshop, many shopfronts</h2>
+    <p class="rf-lead">Resellers sell under their own name. You keep one catalog, one list of orders and one place to change a page for everyone.</p>
+    <ol class="rf-three">
+      <li><h3>You build it once</h3><p>Choose a starting setup for products, services, software or repairs. It fills in the pages, the request form and the steps of an order.</p></li>
+      <li><h3>Resellers make it theirs</h3><p>They choose a design, add a logo and change the words in their own portal. Parts they don't touch keep following your template.</p></li>
+      <li><h3>Orders come to you</h3><p>Customers send requests on the reseller's website and follow them there. You see all of them in one list.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="demo" class="rf-sec rf-band">
+  <div class="rf-w">
+    <div class="rf-head">
+      <div><h2>Follow one order</h2><p class="rf-lead">The same order, as three people see it. Press the buttons and watch the other two change.</p></div>
+      <fieldset class="rf-seg rf-jsonly"><legend class="rf-hid">Show the demo</legend>
+        <div class="rf-pick"><input type="radio" name="rf-ed" id="rf-d1" value="free"><label for="rf-d1">Free plugin</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-ed" id="rf-d2" value="pro" checked><label for="rf-d2">With Pro</label></div>
+      </fieldset>
+    </div>
+    <div class="rf-order">
+      <article class="rf-view"><header><h3>The customer</h3><p>on maple.example.com</p></header><div class="rf-vb">
+        <div class="rf-f2"><div><label class="rf-lab" for="rf-item">Product</label><select class="rf-in" id="rf-item"><option>Business cards</option><option>Enamel mugs</option><option>Tote bags</option></select></div><div><label class="rf-lab" for="rf-qty">Quantity</label><input class="rf-in" id="rf-qty" type="number" min="1" max="99" value="2"></div></div>
+        <div data-sent><p><span class="rf-state" data-status>New</span></p></div>
+        <ol class="rf-prog" data-prog data-sent><li class="rf-on">New</li><li>Quoted</li><li>In production</li><li>Shipped</li></ol>
+        <div class="rf-pro"><dl><dt>Price</dt><dd data-price>$118.00</dd><dt>Payment</dt><dd data-cpay>To pay</dd></dl></div>
+        <button type="button" class="rf-btn rf-jsonly" data-send>Send the request</button>
+      </div></article>
+      <article class="rf-view"><header><h3>The reseller</h3><p>Maple &amp; Main, in their portal</p></header><div class="rf-vb" aria-live="polite">
+        <p data-empty hidden>No requests yet.</p>
+        <div data-sent><p><b>Q-10046</b> <span class="rf-state rf-wait" data-ok>Not approved yet</span></p><p class="rf-sofa" data-line>Alex Reed: 2 × Business cards</p></div>
+        <div class="rf-pro" data-sent><dl><dt>Your price</dt><dd data-price>$118.00</dd><dt>Your cost</dt><dd data-cost>$64.00</dd><dt>You keep</dt><dd data-keep>$54.00</dd></dl><label class="rf-check rf-jsonly"><input type="checkbox" data-paid> My customer has paid</label></div>
+        <button type="button" class="rf-btn rf-jsonly" data-approve data-sent>Approve this request</button>
+      </div></article>
+      <article class="rf-view"><header><h3>You</h3><p>Pressworks Trade, in the owner portal</p></header><div class="rf-vb" aria-live="polite">
+        <p data-empty hidden>Nothing to do. Send a request on the left.</p>
+        <div data-sent><p><b>Q-10046</b> <span class="rf-state" data-status>New</span></p><p class="rf-sofa" data-hold>Not approved yet</p></div>
+        <dl data-sent><dt>Reseller</dt><dd>Maple &amp; Main</dd><dt>Work</dt><dd data-work>2 × Business cards</dd></dl>
+        <div class="rf-pro" data-sent><dl><dt data-owel>They will owe you</dt><dd data-cost>$64.00</dd></dl></div>
+        <button type="button" class="rf-btn rf-jsonly" data-next data-sent>Move to Quoted</button>
+      </div></article>
+    </div>
+    <p class="rf-note">A simplified copy of the real screens. Nothing is saved or sent. <button type="button" class="rf-btn rf-line rf-jsonly" data-reset style="min-height:36px;padding:4px 14px;margin-left:8px">Start over</button></p>
+  </div>
+</section>
+
+<section id="features" class="rf-sec">
+  <div class="rf-w">
+    <div class="rf-head">
+      <div><h2>Everything it does</h2><p class="rf-lead">The free plugin is complete by itself and has no limit on resellers. ResellerFront Pro is an add-on for the money side.</p></div>
+      <fieldset class="rf-seg"><legend class="rf-hid">Show features</legend>
+        <div class="rf-pick"><input type="radio" name="rf-fi" id="rf-fa" checked><label for="rf-fa">All</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-fi" id="rf-ff"><label for="rf-ff">Free</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-fi" id="rf-fp"><label for="rf-fp">Pro</label></div>
+      </fieldset>
+    </div>
+    <div class="rf-group" data-k="free"><h3>Websites</h3><ul class="rf-fl">
+      <li><h4>Designs <span class="rf-tag rf-f">Free</span></h4><p>8 ready-made designs, 12 color sets, 8 fonts and many style choices, with a live preview.</p></li>
+      <li><h4>Page templates <span class="rf-tag rf-f">Free</span></h4><p>Change a template and every website gets the change, except the parts a reseller rewrote.</p></li>
+      <li><h4>Web addresses <span class="rf-tag rf-f">Free</span></h4><p>A path on your website, a name under a neutral domain, or the reseller's own domain. Old links keep working.</p></li>
+      <li><h4>Articles and search <span class="rf-tag rf-f">Free</span></h4><p>Share posts from your blog or write new ones. Visitors can search pages, answers and the catalog.</p></li>
+    </ul></div>
+    <div class="rf-group" data-k="free"><h3>Orders</h3><ul class="rf-fl">
+      <li><h4>Request form <span class="rf-tag rf-f">Free</span></h4><p>Your own questions, several items in one request, and emails to the customer and the reseller.</p></li>
+      <li><h4>Progress page <span class="rf-tag rf-f">Free</span></h4><p>Each customer gets a private page that shows how far the order is, with the steps you choose.</p></li>
+      <li><h4>Approval <span class="rf-tag rf-f">Free</span></h4><p>If you like, work waits until the reseller approves the request.</p></li>
+      <li><h4>Catalog <span class="rf-tag rf-f">Free</span></h4><p>One catalog with pictures and groups. Resellers set the prices visitors read, and can ask for an item that's missing.</p></li>
+    </ul></div>
+    <div class="rf-group" data-k="free"><h3>Running it</h3><ul class="rf-fl">
+      <li><h4>Two portals <span class="rf-tag rf-f">Free</span></h4><p>One for you and one for each reseller. People sign in with a link by email, and nobody needs the WordPress dashboard.</p></li>
+      <li><h4>Privacy check <span class="rf-tag rf-f">Free</span></h4><p>Looks for your business name, domain and phone number on a reseller's website.</p></li>
+      <li><h4>Payment link <span class="rf-tag rf-f">Free</span></h4><p>A reseller can show customers a button to their own payment page.</p></li>
+      <li><h4>Export <span class="rf-tag rf-f">Free</span></h4><p>Requests, items and customers as CSV files, for Microsoft Access or a spreadsheet.</p></li>
+    </ul></div>
+    <div class="rf-group" data-k="pro"><h3>Money</h3><ul class="rf-fl">
+      <li><h4>Online sign-up <span class="rf-tag rf-p">Pro</span></h4><p>Businesses apply, confirm their email and get a private draft website with a checklist. It goes live after your approval.</p></li>
+      <li><h4>Costs and prices <span class="rf-tag rf-p">Pro</span></h4><p>Set your cost for each item or reseller. They set their own price and see what they keep. Customers never see your cost.</p></li>
+      <li><h4>Invoices and refunds <span class="rf-tag rf-p">Pro</span></h4><p>Invoices for customers and resellers, refunds, and a download for your books.</p></li>
+      <li><h4>Commissions <span class="rf-tag rf-p">Pro</span></h4><p>When customers pay you, the reseller earns the difference or a percentage.</p></li>
+      <li><h4>Parts and labor <span class="rf-tag rf-p">Pro</span></h4><p>Look first, then list parts and hours. The customer says yes or no before the work starts.</p></li>
+      <li><h4>Card payments <span class="rf-tag rf-p">Pro</span></h4><p>Connect your own Stripe or PayPal account, or note payments by hand. By hand is the standard.</p></li>
+      <li><h4>Card costs <span class="rf-tag rf-p">Pro</span></h4><p>A cash and check discount, the fee built into the price, or a separate line for credit cards.</p></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="screens" class="rf-sec rf-band">
+  <div class="rf-w">
+    <h2>See the real screens</h2>
+    <div class="rf-tour">
+      <fieldset class="rf-tabs"><legend class="rf-hid">Choose a screen</legend>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t1" checked><label for="rf-t1">A reseller picks a design</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t2"><label for="rf-t2">You change a page for everyone</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t3"><label for="rf-t3">All orders in one list</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t4"><label for="rf-t4">A customer follows an order</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t5"><label for="rf-t5">A business signs up <span class="rf-tag rf-p">Pro</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t6"><label for="rf-t6">A reseller sees their share <span class="rf-tag rf-p">Pro</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t7"><label for="rf-t7">You list parts and labor <span class="rf-tag rf-p">Pro</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t8"><label for="rf-t8">The customer says yes or no <span class="rf-tag rf-p">Pro</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t9"><label for="rf-t9">Who owes what <span class="rf-tag rf-p">Pro</span></label></div>
+      </fieldset>
+      <div class="rf-shots">
+        <figure class="rf-g1"><img src="assets/design.webp" width="1440" height="900" loading="lazy" alt="Reseller portal, Design: eight ready-made designs on the left and a live preview of the website on the right"><figcaption>The preview shows the reseller's own pages, for a computer or a phone. Nothing changes until they save.</figcaption></figure>
+        <figure class="rf-g2"><img src="assets/templates.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Page templates: a list with Home, Products, Request a quote and others, and how many websites use each"><figcaption>Each template says how many websites use it. A change reaches all of them, except words a reseller has rewritten.</figcaption></figure>
+        <figure class="rf-g3"><img src="assets/requests.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Requests: seven requests from four resellers with their status"><figcaption>Search by name or number, or filter by status and reseller. Requests that still wait for a reseller's approval are marked.</figcaption></figure>
+        <figure class="rf-g4"><img src="assets/track.webp" width="1440" height="900" loading="lazy" alt="Customer's page on the Maple &amp; Main website: the request is new, with four steps of progress and a Pay now button"><figcaption>The page carries the reseller's name and design. The link in the customer's email opens it, without an account.</figcaption></figure>
+        <figure class="rf-g5"><img src="assets/pro-signup.webp" width="1440" height="900" loading="lazy" alt="Sign-up page: Become a reseller of Pressworks Trade, with business name, contact and what their customers need"><figcaption>A new reseller gets a private draft right away. You can approve by hand or from a link in your email.</figcaption></figure>
+        <figure class="rf-g6"><img src="assets/pro-price.webp" width="1440" height="900" loading="lazy" alt="Reseller portal, one request: price 237 dollars, cost 124 dollars, you keep 113 dollars"><figcaption>The reseller can change the price for one customer. It can't go below your cost.</figcaption></figure>
+        <figure class="rf-g7"><img src="assets/pro-parts.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Price of the work: two parts, two hours and a total cost of 323 dollars"><figcaption>For work you have to look at first. The total is your cost to the reseller, who then sets the customer's price.</figcaption></figure>
+        <figure class="rf-g8"><img src="assets/pro-answer.webp" width="1440" height="900" loading="lazy" alt="Customer's page: Your price is ready, 498 dollars, with the buttons Yes, do the work and No, don't do it"><figcaption>Work starts only after a yes. If your cost goes up later, the customer is asked again when the price rises.</figcaption></figure>
+        <figure class="rf-g9"><img src="assets/pro-payments.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Payments: three resellers owe 263, 84 and 104 dollars, and one owes nothing"><figcaption>One line for each reseller. Open one to settle requests or make an invoice.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pro" class="rf-sec">
+  <div class="rf-w">
+    <h2>ResellerFront Pro handles the money</h2>
+    <p class="rf-lead">An add-on that you install next to the free plugin. Choose who the customer pays, for everyone or for one reseller.</p>
+    <div class="rf-calc rf-probox">
+      <div>
+        <fieldset class="rf-seg rf-jsonly"><legend class="rf-hid">Who the customer pays</legend>
+          <div class="rf-pick"><input type="radio" name="rf-way" id="rf-w1" value="reseller" checked><label for="rf-w1">The customer pays the reseller</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-way" id="rf-w2" value="margin"><label for="rf-w2">The customer pays you: reseller gets the rest</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-way" id="rf-w3" value="pct"><label for="rf-w3">The customer pays you: reseller gets a percentage</label></div>
+        </fieldset>
+        <div class="rf-rows rf-jsonly">
+          <div class="rf-rng"><label for="rf-c">Your cost to the reseller</label><output for="rf-c" id="rf-co">$60</output><input type="range" id="rf-c" min="10" max="300" step="5" value="60"></div>
+          <div class="rf-rng"><label for="rf-p">The customer's price</label><output for="rf-p" id="rf-po">$95</output><input type="range" id="rf-p" min="10" max="500" step="5" value="95"></div>
+          <div class="rf-rng" id="rf-pctrow" hidden><label for="rf-k">The reseller's percentage</label><output for="rf-k" id="rf-ko">15%</output><input type="range" id="rf-k" min="1" max="50" value="15"></div>
+          <div class="rf-rng"><label for="rf-n">Orders in a month</label><output for="rf-n" id="rf-no">40</output><input type="range" id="rf-n" min="1" max="200" value="40"></div>
+        </div>
+        <p class="rf-note">An example with your numbers, before card fees and your own expenses.</p>
+      </div>
+      <ol class="rf-flow" aria-live="polite">
+        <li><span id="rf-l1">The customer pays the reseller</span><b id="rf-v1">$95</b></li>
+        <li><span id="rf-l2">The reseller pays you</span><b id="rf-v2">$60</b></li>
+        <li><span>The reseller keeps</span><b id="rf-v3">$35</b></li>
+        <li class="rf-big"><span>You receive in a month</span><b id="rf-v4">$2,400</b></li>
+        <li class="rf-big"><span>The reseller earns in a month</span><b id="rf-v5">$1,400</b></li>
+      </ol>
+    </div>
+    <div class="rf-two">
+      <div><h3>It's extra code, not a locked button</h3><p>The free plugin has no switched-off features and doesn't nag. Pro is a separate plugin that brings its own screens.</p></div>
+      <div><h3>Nothing goes dark when a license ends</h3><p>After 14 days, new sign-ups, prices and payments pause. Every website stays online, you can still add resellers, and you can still see and download earlier payments. Renew and it all comes back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="rf-sec rf-band">
+  <div class="rf-w">
+    <h2>Free to run, paid to bill</h2>
+    <div class="rf-price">
+      <div class="rf-plan rf-ff"><h3>ResellerFront</h3><p class="rf-sum">Free</p>
+        <ul class="rf-list"><li>Any number of resellers</li><li>Websites, designs and both portals</li><li>Catalog, requests and approvals</li><li>Articles, export and privacy check</li><li>Updates in WordPress</li></ul>
+        <a class="rf-btn rf-line" href="#get">Get the free plugin</a></div>
+      <div class="rf-plan rf-pp"><h3>ResellerFront Pro</h3>
+        <div class="rf-rng rf-jsonly"><label for="rf-r">How many resellers do you have?</label><output for="rf-r" id="rf-ro">12</output><input type="range" id="rf-r" min="1" max="340" value="12"></div>
+        <p class="rf-sum rf-jsonly" aria-live="polite"><span id="rf-cost">$199</span> <small id="rf-per">a year, up to 20 resellers</small></p>
+        <table class="rf-tb" id="rf-plans"><caption class="rf-hid">Yearly prices of ResellerFront Pro</caption><thead><tr><th scope="col">Resellers</th><th scope="col">Price for a year</th></tr></thead><tbody>
+          <tr data-max="20" class="rf-on"><td>Up to 20</td><td>$199</td></tr><tr data-max="40"><td>Up to 40</td><td>$349</td></tr><tr data-max="80"><td>Up to 80</td><td>$599</td></tr><tr data-max="160"><td>Up to 160</td><td>$999</td></tr><tr data-max="320"><td>Up to 320</td><td>$1,699</td></tr><tr data-max="9999"><td>More than 320</td><td>Ask for a price</td></tr></tbody></table>
+        <p class="rf-sofa">Every plan has all Pro features, with updates and support for one WordPress website. Pro isn't on sale yet. It will be sold only at cielocloud.org.</p>
+        <a class="rf-btn" href="https://cielocloud.org/contact/" target="_top">Ask about Pro</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="rf-sec">
+  <div class="rf-w">
+    <h2>Will it work on my website?</h2>
+    <p class="rf-lead">You need WordPress 6.2 and PHP 7.4 or newer, an https address, and a website that can send email. Both portals sign people in by email.</p>
+    <div class="rf-cols">
+      <div><h3>From zip file to first reseller</h3>
+        <ol class="rf-steps"><li><span>In WordPress, open Plugins &gt; Add New &gt; Upload Plugin and choose <code>resellerfront.zip</code>.</span></li><li><span>Open Reseller websites in the menu and enter who may use the owner portal.</span></li><li><span>Choose what your business does. This fills in pages, form and steps.</span></li><li><span>Create a reseller's website and send them their portal link.</span></li><li><span>For Pro, install <code>resellerfront-pro.zip</code> the same way and enter your license key.</span></li></ol>
+      </div>
+      <div><h3>Choose the kind of web address</h3>
+        <div class="rf-scroll" tabindex="0" role="region" aria-label="Kinds of web address"><table class="rf-tb"><thead><tr><th scope="col">Looks like</th><th scope="col">What it needs</th><th scope="col">Shows your domain</th></tr></thead><tbody>
+          <tr><td>yourshop.com/partner-site/acme</td><td>Nothing</td><td>Yes</td></tr><tr><td>acme.example.com</td><td>A neutral domain and a wildcard, set up once</td><td>No</td></tr><tr><td>acme-orders.com</td><td>DNS and a certificate for each one</td><td>No</td></tr></tbody></table></div>
+        <div class="rf-code"><div><span>DNS record for a neutral domain</span><button type="button" class="rf-copy rf-jsonly" data-copy="rf-dns">Copy</button></div><pre id="rf-dns" tabindex="0">*.example.com.   A   203.0.113.10</pre></div>
+        <p class="rf-sofa">The <a href="https://github.com/qrussell/resellerfront-core/blob/main/docs/SETUP.md" target="_top">setup guide</a> covers cPanel, Cloudflare and certificates. An <a href="https://github.com/qrussell/resellerfront-core/tree/main/skills" target="_top">AI skill</a> can walk you through it.</p>
+      </div>
+      <div><h3>Your data stays in your WordPress</h3>
+        <p class="rf-sofa">Websites, requests and customers are private records in your own database. Fonts come from your server. Deleting the plugin keeps the data unless you chose to remove it, and WordPress's tools for exporting and erasing personal data cover the requests.</p>
+        <p class="rf-sofa">About twice a day the plugin asks cielocloud.org for updates and sends your domain and version numbers. Pro also sends the license key and email, and a system report that you can turn off. Stripe or PayPal is contacted only if you switch on card payments.</p>
+      </div>
+      <div><h3>Add your own features</h3>
+        <p class="rf-sofa">Other plugins connect through <a href="https://github.com/qrussell/resellerfront-core/blob/main/docs/ADDON-API.md" target="_top">documented hooks</a>. Pro uses only these too.</p>
+        <div class="rf-code"><div><span>Start of an add-on</span><button type="button" class="rf-copy rf-jsonly" data-copy="rf-php">Copy</button></div><pre id="rf-php" tabindex="0">add_action( 'wlrs_loaded', function () {
+  if ( ! wlrs_register_addon( 'resellerfront-example', array(
+    'name'     =&gt; 'ResellerFront Example',
+    'version'  =&gt; '0.1.0',
+    'requires' =&gt; '0.1.0-beta.9',
+    'api'      =&gt; 1,
+  ) ) ) {
+    return;
+  }
+  require __DIR__ . '/includes/example.php';
+} );</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="rf-sec rf-band">
+  <div class="rf-w">
+    <h2>Questions</h2>
+    <div class="rf-faq">
+      <details open><summary>Can customers find out who does the work?</summary><p>On a neutral or own domain, the website, its files and its emails use the reseller's name, and the privacy check looks for yours. The plugin can't hide return labels, text inside pictures, server names in email headers, or text that is also on your own website.</p></details>
+      <details><summary>Do resellers need a WordPress account?</summary><p>No. They open their portal with a link sent to their email address, and see only their own website and requests.</p></details>
+      <details><summary>Is the free plugin a trial?</summary><p>No. It has no time limit and no limit on resellers. It's open source under the GPL.</p></details>
+      <details><summary>How finished is it?</summary><p>It's a preview, so try it on a test website first. It has run on a real cPanel server with MySQL. PayPal was tried in PayPal's test mode, and Stripe only against a simulation, so test card payments yourself before you rely on them.</p></details>
+      <details><summary>Does it need WordPress multisite?</summary><p>No. One normal WordPress website runs all reseller websites.</p></details>
+      <details><summary>May I add a fee for credit cards?</summary><p>That depends on your contract with your card company and the rules where you are. The standard setting is a cash and check discount.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="get" class="rf-sec">
+  <div class="rf-w">
+    <h2>Open your first shopfront</h2>
+    <div class="rf-end">
+      <div class="rf-plan rf-ff"><h3>ResellerFront, free</h3><p class="rf-sofa" data-rel>The first download isn't out yet. It will be on GitHub, where you can already read the code and the setup guide.</p><a class="rf-btn" data-dl href="https://github.com/qrussell/resellerfront-core" target="_top">See it on GitHub</a></div>
+      <div class="rf-plan rf-pp"><h3>ResellerFront Pro</h3><p class="rf-sofa">Sign-up, prices, invoices and payments, from $199 a year. Not on sale yet, and only through cielocloud.org.</p><a class="rf-btn rf-line" href="https://cielocloud.org/contact/" target="_top">Ask about Pro</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rf-foot"><div class="rf-w">
+  <p>ResellerFront by <a href="https://cielocloud.org/" target="_top">Cielo Cloud</a>. GPL 2.0 or later.</p>
+  <ul><li><a href="https://github.com/qrussell/resellerfront-core" target="_top">GitHub</a></li><li><a href="https://github.com/qrussell/resellerfront-core/blob/main/docs/SETUP.md" target="_top">Setup guide</a></li><li><a href="https://github.com/qrussell/resellerfront-core/issues" target="_top">Report a problem</a></li></ul>
+</div></footer>
+
+<script>(function(){var h=document.querySelector('.site-header'),b=h&&h.querySelector('[aria-controls="site-nav"]'),nav=document.getElementById('site-nav');if(!b||!nav)return;
+function set(o){h.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Menu')}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('nav-open')){set(false);b.focus()}});
+matchMedia('(min-width: 861px)').addEventListener('change',function(e){if(e.matches)set(false)});
+if('IntersectionObserver' in window){var links={};nav.querySelectorAll('a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){var a=links[en.target.id];if(a&&en.isIntersecting){nav.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','true')}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}})();</script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},id=function(x){return document.getElementById(x)};
+  var usd=function(n,c){return '$'+n.toLocaleString('en-US',c?{minimumFractionDigits:2}:{})};
+  var put=function(r,s,t){all(s,r).forEach(function(e){e.textContent=t})};
+
+  // Color mode
+  var tb=$('.rf-theme');
+  if(tb&&window.gpTheme){
+    var names={auto:'automatic',light:'light',dark:'dark'},nx={auto:'light',light:'dark',dark:'auto'};
+    var show=function(){var m=gpTheme.get();tb.setAttribute('data-mode',m);tb.setAttribute('aria-label','Color mode: '+names[m])};
+    tb.addEventListener('click',function(){gpTheme.set(nx[gpTheme.get()])});document.addEventListener('gp:theme',show);show();
+  }
+
+  // One order, three views. Kept in memory only.
+  var D=id('demo');
+  if(D){
+    var goods={'Business cards':[59,32],'Enamel mugs':[89,46],'Tote bags':[95,52]},steps=['New','Quoted','In production','Shipped'],s;
+    var draw=function(){
+      var g=goods[id('rf-item').value],q=Math.max(1,Math.min(99,parseInt(id('rf-qty').value,10)||1)),what=q+' × '+id('rf-item').value;
+      D.classList.toggle('rf-isfree',id('rf-d1').checked);
+      all('[data-sent]',D).forEach(function(e){e.hidden=!s.sent});all('[data-empty]',D).forEach(function(e){e.hidden=s.sent});
+      id('rf-item').disabled=id('rf-qty').disabled=s.sent;
+      put(D,'[data-price]',usd(g[0]*q,1));put(D,'[data-cost]',usd(g[1]*q,1));put(D,'[data-keep]',usd((g[0]-g[1])*q,1));
+      put(D,'[data-cpay]',s.paid?'Paid':'To pay');put(D,'[data-status]',steps[s.step]);put(D,'[data-line]','Alex Reed: '+what);put(D,'[data-work]',what);
+      var ok=$('[data-ok]',D);ok.textContent=s.ok?'Approved':'Not approved yet';ok.classList.toggle('rf-wait',!s.ok);
+      put(D,'[data-hold]',s.ok?'Approved by Maple & Main':'Not approved yet');put(D,'[data-owel]',s.ok?'They owe you':'They will owe you');
+      all('[data-prog] li',D).forEach(function(l,i){l.classList.toggle('rf-on',i<=s.step)});
+      var a=$('[data-send]',D),b=$('[data-approve]',D),n=$('[data-next]',D);
+      a.disabled=s.sent;a.textContent=s.sent?'Sent':'Send the request';b.disabled=s.ok;b.textContent=s.ok?'Approved':'Approve this request';
+      n.disabled=!s.ok||s.step===3;n.textContent=s.step===3?'Finished':s.ok?'Move to '+steps[s.step+1]:'Waits for the reseller';
+      $('[data-paid]',D).checked=s.paid;
+    };
+    var start=function(){s={sent:false,ok:false,step:0,paid:false};draw()};
+    $('[data-send]',D).addEventListener('click',function(){s.sent=true;draw()});
+    $('[data-approve]',D).addEventListener('click',function(){s.ok=true;draw()});
+    $('[data-next]',D).addEventListener('click',function(){s.step=Math.min(3,s.step+1);draw()});
+    $('[data-paid]',D).addEventListener('change',function(e){s.paid=e.target.checked;draw()});
+    $('[data-reset]',D).addEventListener('click',start);
+    ['rf-item','rf-qty','rf-d1','rf-d2'].forEach(function(x){id(x).addEventListener('input',draw);id(x).addEventListener('change',draw)});
+    start();
+  }
+
+  // Who pays whom
+  if(id('rf-c')){
+    var calc=function(e){
+      var c=+id('rf-c').value,p=+id('rf-p').value,n=+id('rf-n').value,k=+id('rf-k').value,w=$('[name="rf-way"]:checked').value;
+      if(w!=='pct'&&p<c){if(e&&e.target.id==='rf-c'){p=c;id('rf-p').value=p}else{c=p;id('rf-c').value=c}} // A price can't be lower than the cost.
+      var share=w==='pct'?p*k/100:p-c,mine=p-share;
+      id('rf-pctrow').hidden=w!=='pct';id('rf-c').closest('.rf-rng').hidden=w==='pct';
+      id('rf-co').textContent=usd(c);id('rf-po').textContent=usd(p);id('rf-ko').textContent=k+'%';id('rf-no').textContent=n;
+      var m=function(x){x=Math.round(x*100)/100;return usd(x,x%1!==0)};
+      id('rf-l1').textContent=w==='reseller'?'The customer pays the reseller':'The customer pays you';id('rf-v1').textContent=m(p);
+      id('rf-l2').textContent=w==='reseller'?'The reseller pays you':'You keep';id('rf-v2').textContent=m(mine);id('rf-v3').textContent=m(share);
+      id('rf-v4').textContent=m(mine*n);id('rf-v5').textContent=m(share*n);
+    };
+    all('#pro input').forEach(function(i){i.addEventListener('input',calc);i.addEventListener('change',calc)});calc();
+  }
+
+  // Plans: the prices are read from the table
+  if(id('rf-r')){
+    var plan=function(){
+      var n=+id('rf-r').value,rows=all('#rf-plans tbody tr'),hit=rows.filter(function(r){return n<=+r.getAttribute('data-max')})[0],big=hit===rows[rows.length-1];
+      rows.forEach(function(r){r.classList.toggle('rf-on',r===hit)});
+      id('rf-ro').textContent=n>320?'320+':n;id('rf-cost').textContent=big?'Ask us':hit.cells[1].textContent;
+      id('rf-per').textContent=big?'for more than 320 resellers':'a year, '+hit.cells[0].textContent.toLowerCase()+' resellers';
+    };
+    id('rf-r').addEventListener('input',plan);plan();
+  }
+
+  // Copy buttons
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-copy]');if(!b||!navigator.clipboard)return;
+    navigator.clipboard.writeText(id(b.getAttribute('data-copy')).textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)},function(){});
+  });
+
+  // Once a version is released, the last section offers it. Until then, or when GitHub can't be reached, the text above stays.
+  var dl=$('[data-dl]');
+  if(dl&&window.fetch&&/^https?:$/.test(location.protocol))fetch('https://api.github.com/repos/qrussell/resellerfront-core/releases?per_page=5').then(function(r){return r.ok?r.json():[]}).then(function(l){
+    var r=(l||[]).filter(function(x){return !x.draft})[0];if(!r)return;
+    var z=(r.assets||[]).filter(function(a){return a.name==='resellerfront.zip'})[0];if(!z||z.browser_download_url.indexOf('https://github.com/qrussell/resellerfront-core/')!==0)return;
+    dl.href=z.browser_download_url;dl.textContent='Download '+r.tag_name;$('[data-rel]').textContent=(r.prerelease?'This is a preview, so try it on a test website first. ':'')+'Upload the zip file in WordPress under Plugins > Add New.';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
