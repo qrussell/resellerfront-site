@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ResellerFront – A website for every reseller</title>
-<meta name="description" content="A WordPress plugin for white label businesses. Every reseller gets a website with their own name, design and prices, and you do the work behind the counter.">
+<meta name="description" content="A WordPress plugin for white label businesses. Every reseller gets a website with their own name, design and prices. For print shops, T-shirt printers, repair shops, drop shippers and others who work behind the counter.">
 <link rel="canonical" href="https://resellerfront.cielocloud.org/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://resellerfront.cielocloud.org/">
@@ -115,24 +115,37 @@ html:not(.rf-js) .site-header [aria-controls="site-nav"]{display:none}
 .hero h1{font-size:clamp(46px,8.6vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.92}
 .rf-tagl{font:500 clamp(21px,2.6vw,29px)/1.25 'Gabarito',system-ui,sans-serif!important;text-wrap:balance}
 .rf-intro .rf-lead{font-size:17px;margin-top:12px!important}
-.rf-street{margin-top:clamp(34px,5vw,56px);--s1:#a8401f;--s2:#f4e3d8}
-.rf-street:has(#rf-s2:checked){--s1:#1d1d1b;--s2:#f2b705}
-.rf-street:has(#rf-s3:checked){--s1:#f0644b;--s2:#ffe9df}
-.rf-street:has(#rf-s4:checked){--s1:#1f3a30;--s2:#b4dc2d}
-.rf-signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;margin:0 0 14px;padding:0;min-width:0}
-.rf-signs legend{padding:0;margin-bottom:10px;font-weight:600;color:var(--rf-soft)}
+.rf-street{margin-top:clamp(34px,5vw,56px)}
+.rf-firms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;margin:0 0 26px;padding:0;min-width:0;border-bottom:3px solid var(--rf-ink)}
+.rf-firms legend,.rf-signs legend{padding:0;margin-bottom:10px;font-weight:600;color:var(--rf-soft)}
+.rf-firms label{display:block;height:100%;padding:12px 16px 14px;border-radius:12px 12px 0 0;color:var(--rf-ink)}
+.rf-firms b{display:block;font:700 20px/1.25 'Gabarito',system-ui,sans-serif}
+.rf-firms span{display:block;font-size:15px;line-height:1.35;color:var(--rf-soft);margin-top:3px}
+.rf-firms input:hover+label{background:var(--rf-band)}
+.rf-firms input:checked+label{background:var(--rf-ink)}
+.rf-firms input:checked+label b,.rf-firms input:checked+label span{color:var(--rf-bg)}
+.rf-firms input:focus-visible+label{outline:3px solid var(--rf-acc);outline-offset:3px}
+.rf-firm{display:none;--s1:var(--a1);--s2:var(--b1)}
+.rf-street:not(:has(#rf-firm2:checked,#rf-firm3:checked,#rf-firm4:checked)) .rf-firm-1,.rf-street:has(#rf-firm2:checked) .rf-firm-2,.rf-street:has(#rf-firm3:checked) .rf-firm-3,.rf-street:has(#rf-firm4:checked) .rf-firm-4{display:block}
+.rf-firm:has(.rf-pick:nth-of-type(2) input:checked){--s1:var(--a2);--s2:var(--b2)}
+.rf-firm:has(.rf-pick:nth-of-type(3) input:checked){--s1:var(--a3);--s2:var(--b3)}
+.rf-firm:has(.rf-pick:nth-of-type(4) input:checked){--s1:var(--a4);--s2:var(--b4)}
+.rf-firm:has(.rf-pick.rf-own:nth-of-type(n) input:checked){--s1:#3a3048;--s2:#8d819f}
+.rf-signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;border:0;margin:0 0 14px;padding:0;min-width:0}
 .rf-pick{position:relative}
 .rf-pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .rf-signs label{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;border:2px solid var(--rf-line);border-radius:10px;background:var(--rf-card);font:600 17px/1.2 'Gabarito',system-ui,sans-serif;color:var(--rf-ink)}
 .rf-signs label i{flex:none;width:18px;height:18px;border-radius:5px;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);border:1px solid var(--rf-line2)}
+.rf-own label{background:#120d19;color:#fff;justify-content:center}
 .rf-signs input:hover+label{border-color:var(--rf-line2)}
 .rf-signs input:checked+label{border-color:var(--rf-ink);box-shadow:inset 0 0 0 1px var(--rf-ink)}
 .rf-signs input:focus-visible+label{outline:3px solid var(--rf-acc);outline-offset:3px}
 .rf-awnw{position:relative;z-index:2;filter:drop-shadow(0 3px 5px rgba(20,10,30,.35))}
 .rf-awn{height:74px;margin:0 -12px;background:repeating-linear-gradient(90deg,var(--s1) 0 40px,var(--s2) 40px 80px);-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle 20px at 50% 0,#000 97%,transparent) bottom left/40px 20px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle 20px at 50% 0,#000 97%,transparent) bottom left/40px 20px repeat-x}
 .rf-pane{position:relative;margin-top:-22px;border:10px solid var(--rf-card);border-top-width:22px;background:var(--rf-card);box-shadow:var(--rf-shadow);aspect-ratio:1440/900;overflow:hidden}
-.rf-pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.rf-street:not(:has(#rf-s2:checked,#rf-s3:checked,#rf-s4:checked)) .rf-pane img:nth-child(1),.rf-street:has(#rf-s2:checked) .rf-pane img:nth-child(2),.rf-street:has(#rf-s3:checked) .rf-pane img:nth-child(3),.rf-street:has(#rf-s4:checked) .rf-pane img:nth-child(4){opacity:1;visibility:visible}
+.rf-pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:none}
+.rf-firm:not(:has(.rf-pick:nth-of-type(n+2) input:checked)) .rf-pane img:nth-child(1),.rf-firm:has(.rf-pick:nth-of-type(2) input:checked) .rf-pane img:nth-child(2),.rf-firm:has(.rf-pick:nth-of-type(3) input:checked) .rf-pane img:nth-child(3),.rf-firm:has(.rf-pick:nth-of-type(4) input:checked) .rf-pane img:nth-child(4),.rf-firm:has(.rf-pick:nth-of-type(5) input:checked) .rf-pane img:nth-child(5){display:block;animation:rf-in .3s}
+@keyframes rf-in{from{opacity:.2}}
 .rf-back{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:baseline;background:#120d19;color:#f3eff8;padding:22px 28px;border-radius:0 0 14px 14px}
 .rf-back b{font:700 21px/1.25 'Gabarito',system-ui,sans-serif}
 .rf-back p{color:#cfc6db}
@@ -152,6 +165,8 @@ html:not(.rf-js) .site-header [aria-controls="site-nav"]{display:none}
 .rf-head>div{min-width:0;flex:1 1 420px}
 
 /* One order, three views */
+.rf-demoset{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.rf-demoset select{min-width:170px;background:var(--rf-card)!important}
+.rf-f2.rf-one{grid-template-columns:minmax(0,1fr)}
 .rf-order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:38px;align-items:stretch}
 .rf-view{background:var(--rf-card);border-radius:14px;box-shadow:var(--rf-shadow);display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .rf-view>header{padding:14px 20px;border-bottom:1px solid var(--rf-line)}
@@ -197,7 +212,7 @@ main .rf-in{width:100%;min-height:46px;padding:8px 11px;border:1px solid var(--r
 .rf-shots figure{margin:0;display:none}
 .rf-shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rf-line);box-shadow:var(--rf-shadow);background:#fff}
 .rf-shots figcaption{color:var(--rf-soft);margin-top:14px;max-width:64ch}
-.rf-tour:has(#rf-t1:checked) .rf-g1,.rf-tour:has(#rf-t2:checked) .rf-g2,.rf-tour:has(#rf-t3:checked) .rf-g3,.rf-tour:has(#rf-t4:checked) .rf-g4,.rf-tour:has(#rf-t5:checked) .rf-g5,.rf-tour:has(#rf-t6:checked) .rf-g6,.rf-tour:has(#rf-t7:checked) .rf-g7,.rf-tour:has(#rf-t8:checked) .rf-g8,.rf-tour:has(#rf-t9:checked) .rf-g9{display:block}
+.rf-tour:has(#rf-t1:checked) .rf-g1,.rf-tour:has(#rf-t2:checked) .rf-g2,.rf-tour:has(#rf-t3:checked) .rf-g3,.rf-tour:has(#rf-t4:checked) .rf-g4,.rf-tour:has(#rf-t5:checked) .rf-g5,.rf-tour:has(#rf-t6:checked) .rf-g6,.rf-tour:has(#rf-t7:checked) .rf-g7,.rf-tour:has(#rf-t8:checked) .rf-g8,.rf-tour:has(#rf-t9:checked) .rf-g9,.rf-tour:has(#rf-t10:checked) .rf-g10{display:block}
 
 /* Pro */
 .rf-probox{border-top:10px solid var(--rf-pro)}
@@ -273,18 +288,21 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
 }
 @media (max-width:760px){
   .rf-intro,.rf-cols,.rf-two,.rf-end,.rf-fl{grid-template-columns:minmax(0,1fr)}
-  .rf-signs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-signs,.rf-firms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-firms label{padding:10px 12px 12px;border-radius:10px}.rf-firms{gap:6px;padding-bottom:10px}.rf-firms b{font-size:18px}
+  .rf-firm-1 .rf-own{grid-column:1/-1}
   .rf-signs label{padding:8px 10px;font-size:16px}
   .rf-three{grid-template-columns:minmax(0,1fr)}
   .rf-three li,.rf-three li+li{padding:20px 0;border-left:0;border-bottom:1px solid var(--rf-line)}
   .rf-pane{border-width:22px 6px 6px;aspect-ratio:1/1}
-  .rf-pane img{object-position:0 0}
+  .rf-pane img{object-position:0 0}.rf-pane .rf-ownimg{object-position:50% 0}
+  .rf-firm:has(.rf-own input:checked) .rf-pane{aspect-ratio:1.1/1}
   .rf-back{grid-template-columns:minmax(0,1fr);padding:18px 20px}
   .rf-awn{margin:0 -8px}
   .rf-tabs{grid-template-columns:minmax(0,1fr)}
   .rf-head>div{flex-basis:100%}
 }
-@media (prefers-reduced-motion:reduce){main *,.site-header *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){main *,.site-header *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -308,27 +326,85 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
       <h1>Reseller&shy;Front</h1>
       <div>
         <p class="rf-tagl">Every reseller gets a website of their own. You do the work behind the counter.</p>
-        <p class="rf-lead">A WordPress plugin for white label businesses: print, repairs, services, software, products.</p>
+        <p class="rf-lead">A WordPress plugin for businesses that work through resellers, such as printers, repair shops and drop shippers.</p>
         <div class="rf-acts"><a class="rf-btn" href="#get">Get ResellerFront</a><a class="rf-btn rf-line" href="#demo">Try an order</a></div>
       </div>
     </div>
     <div class="rf-street">
-      <fieldset class="rf-signs"><legend>Four resellers, one catalog. Pick a shop.</legend>
-        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s1" checked><label for="rf-s1"><i style="--c1:#a8401f;--c2:#f4e3d8"></i>Maple &amp; Main</label></div>
-        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s2"><label for="rf-s2"><i style="--c1:#1d1d1b;--c2:#f2b705"></i>Northside Signs</label></div>
-        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s3"><label for="rf-s3"><i style="--c1:#f0644b;--c2:#ffe9df"></i>Bluebird</label></div>
-        <div class="rf-pick"><input type="radio" name="rf-shop" id="rf-s4"><label for="rf-s4"><i style="--c1:#1f3a30;--c2:#b4dc2d"></i>Volt Merch</label></div>
+      <fieldset class="rf-firms"><legend>Pick a company that works behind the counter</legend>
+        <div class="rf-pick"><input type="radio" name="rf-firm" id="rf-firm1" value="print" checked><label for="rf-firm1"><b>A print shop</b><span>Cards, signs and gifts</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-firm" id="rf-firm2" value="tees"><label for="rf-firm2"><b>A T-shirt printer</b><span>White label orders for clubs and brands</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-firm" id="rf-firm3" value="repair"><label for="rf-firm3"><b>A repair shop</b><span>Sent in, repaired, sent back</span></label></div>
+        <div class="rf-pick"><input type="radio" name="rf-firm" id="rf-firm4" value="drop"><label for="rf-firm4"><b>A drop shipper</b><span>Merchandise, sent straight to the customer</span></label></div>
       </fieldset>
-      <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
-      <div class="rf-pane">
-        <img src="assets/shop-maple.webp" width="1440" height="900" alt="Website of Maple &amp; Main, a made-up print shop: brick red, serif headings, a picture of business cards and a Request a quote button">
-        <img src="assets/shop-northside.webp" width="1440" height="900" alt="Website of Northside Signs: black and yellow, bold narrow headings and a roll-up banner" loading="lazy">
-        <img src="assets/shop-bluebird.webp" width="1440" height="900" alt="Website of Bluebird Stationery: coral, rounded shapes and notebooks" loading="lazy">
-        <img src="assets/shop-volt.webp" width="1440" height="900" alt="Website of Volt Merch: dark green with lime buttons and a tote bag" loading="lazy">
+      <div class="rf-firm rf-firm-1" style="--a1:#a8401f;--b1:#f4e3d8;--a2:#1d1d1b;--b2:#f2b705;--a3:#f0644b;--b3:#ffe9df;--a4:#1f3a30;--b4:#b4dc2d">
+        <fieldset class="rf-signs"><legend>Websites of its resellers</legend>
+          <div class="rf-pick"><input type="radio" name="rf-shop1" id="rf-s11" checked><label for="rf-s11"><i style="--c1:#a8401f;--c2:#f4e3d8"></i>Maple &amp; Main</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop1" id="rf-s12"><label for="rf-s12"><i style="--c1:#1d1d1b;--c2:#f2b705"></i>Northside Signs</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop1" id="rf-s13"><label for="rf-s13"><i style="--c1:#f0644b;--c2:#ffe9df"></i>Bluebird</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop1" id="rf-s14"><label for="rf-s14"><i style="--c1:#1f3a30;--c2:#b4dc2d"></i>Volt Merch</label></div>
+          <div class="rf-pick rf-own"><input type="radio" name="rf-shop1" id="rf-s10"><label for="rf-s10">Behind the counter</label></div>
+        </fieldset>
+        <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
+        <div class="rf-pane">
+          <img src="assets/shop-maple.webp" width="1440" height="900" alt="Website of Maple &amp; Main, a made-up reseller: brick red, serif headings and business cards">
+          <img src="assets/shop-northside.webp" width="1440" height="900" loading="lazy" alt="Website of Northside Signs, a made-up reseller: black and yellow, with a roll-up banner">
+          <img src="assets/shop-bluebird.webp" width="1440" height="900" loading="lazy" alt="Website of Bluebird, a made-up reseller: coral, rounded shapes and notebooks">
+          <img src="assets/shop-volt.webp" width="1440" height="900" loading="lazy" alt="Website of Volt Merch, a made-up reseller: dark green with lime buttons and a tote bag">
+          <img class="rf-ownimg" src="assets/requests.webp" width="1440" height="900" loading="lazy" alt="Owner portal of Pressworks Trade: seven requests from four print resellers">
+        </div>
+        <div class="rf-back"><b>Pressworks Trade</b><p>Pressworks Trade prints the orders for all four shops. Their customers never read its name.</p></div>
       </div>
-      <div class="rf-back"><b>Behind the counter</b><p>Pressworks Trade prints the orders for all four. Their customers never read that name.</p></div>
+      <div class="rf-firm rf-firm-2" style="--a1:#c4122f;--b1:#fdeaea;--a2:#10243a;--b2:#8cc6f5;--a3:#56731f;--b3:#eef2df">
+        <fieldset class="rf-signs"><legend>Websites of its resellers</legend>
+          <div class="rf-pick"><input type="radio" name="rf-shop2" id="rf-s21" checked><label for="rf-s21"><i style="--c1:#c4122f;--c2:#fdeaea"></i>Encore Tees</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop2" id="rf-s22"><label for="rf-s22"><i style="--c1:#10243a;--c2:#8cc6f5"></i>Home Team Shirts</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop2" id="rf-s23"><label for="rf-s23"><i style="--c1:#56731f;--c2:#eef2df"></i>Moss &amp; Thread</label></div>
+          <div class="rf-pick rf-own"><input type="radio" name="rf-shop2" id="rf-s20"><label for="rf-s20">Behind the counter</label></div>
+        </fieldset>
+        <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
+        <div class="rf-pane">
+          <img src="assets/shop-encore.webp" width="1440" height="900" loading="lazy" alt="Website of Encore Tees, a made-up reseller: red, serif headings and a white T-shirt">
+          <img src="assets/shop-home.webp" width="1440" height="900" loading="lazy" alt="Website of Home Team Shirts, a made-up reseller: navy and blue, with a club shirt">
+          <img src="assets/shop-moss.webp" width="1440" height="900" loading="lazy" alt="Website of Moss &amp; Thread, a made-up reseller: moss green and an organic T-shirt">
+          <img class="rf-ownimg" src="assets/owner-inkline.webp" width="1440" height="900" loading="lazy" alt="Owner portal of Inkline Tees: seven shirt orders from three resellers, from New to Shipped">
+        </div>
+        <div class="rf-back"><b>Inkline Tees</b><p>Inkline Tees prints the shirts and sends them out for all three shops. Their customers never read its name.</p></div>
+      </div>
+      <div class="rf-firm rf-firm-3" style="--a1:#6f2b73;--b1:#efe3f0;--a2:#1d1d1b;--b2:#f2b705;--a3:#c4122f;--b3:#f3ecec">
+        <fieldset class="rf-signs"><legend>Websites of its resellers</legend>
+          <div class="rf-pick"><input type="radio" name="rf-shop3" id="rf-s31" checked><label for="rf-s31"><i style="--c1:#6f2b73;--c2:#efe3f0"></i>Echo &amp; Groove</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop3" id="rf-s32"><label for="rf-s32"><i style="--c1:#1d1d1b;--c2:#f2b705"></i>Lumen Camera</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop3" id="rf-s33"><label for="rf-s33"><i style="--c1:#c4122f;--c2:#f3ecec"></i>Backline Repair</label></div>
+          <div class="rf-pick rf-own"><input type="radio" name="rf-shop3" id="rf-s30"><label for="rf-s30">Behind the counter</label></div>
+        </fieldset>
+        <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
+        <div class="rf-pane">
+          <img src="assets/shop-echo.webp" width="1440" height="900" loading="lazy" alt="Website of Echo &amp; Groove, a made-up reseller: purple, elegant headings and a turntable">
+          <img src="assets/shop-lumen.webp" width="1440" height="900" loading="lazy" alt="Website of Lumen Camera, a made-up reseller: black with yellow buttons and a film camera">
+          <img src="assets/shop-backline.webp" width="1440" height="900" loading="lazy" alt="Website of Backline Repair, a made-up reseller: red and black, with a guitar amp">
+          <img class="rf-ownimg" src="assets/owner-fixwell.webp" width="1440" height="900" loading="lazy" alt="Owner portal of Fixwell Bench: seven repairs from three resellers, from New to Shipped back">
+        </div>
+        <div class="rf-back"><b>Fixwell Bench</b><p>Fixwell Bench repairs what arrives by mail and sends it back, for all three shops. Their customers never read its name.</p></div>
+      </div>
+      <div class="rf-firm rf-firm-4" style="--a1:#1f5f5b;--b1:#e3efea;--a2:#0b5c8a;--b2:#e2f0f5;--a3:#3f3ccf;--b3:#e9e8fb">
+        <fieldset class="rf-signs"><legend>Websites of its resellers</legend>
+          <div class="rf-pick"><input type="radio" name="rf-shop4" id="rf-s41" checked><label for="rf-s41"><i style="--c1:#1f5f5b;--c2:#e3efea"></i>Pine &amp; Paddle</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop4" id="rf-s42"><label for="rf-s42"><i style="--c1:#0b5c8a;--c2:#e2f0f5"></i>Tiny Harbor</label></div>
+          <div class="rf-pick"><input type="radio" name="rf-shop4" id="rf-s43"><label for="rf-s43"><i style="--c1:#3f3ccf;--c2:#e9e8fb"></i>Desk Parade</label></div>
+          <div class="rf-pick rf-own"><input type="radio" name="rf-shop4" id="rf-s40"><label for="rf-s40">Behind the counter</label></div>
+        </fieldset>
+        <div class="rf-awnw" aria-hidden="true"><div class="rf-awn"></div></div>
+        <div class="rf-pane">
+          <img src="assets/shop-pine.webp" width="1440" height="900" loading="lazy" alt="Website of Pine &amp; Paddle, a made-up reseller: evergreen, with a camp lantern">
+          <img src="assets/shop-harbor.webp" width="1440" height="900" loading="lazy" alt="Website of Tiny Harbor, a made-up reseller: sea blue, rounded, with toy blocks">
+          <img src="assets/shop-desk.webp" width="1440" height="900" loading="lazy" alt="Website of Desk Parade, a made-up reseller: indigo, with a desk lamp">
+          <img class="rf-ownimg" src="assets/owner-boxwell.webp" width="1440" height="900" loading="lazy" alt="Owner portal of Boxwell Supply: seven orders from three resellers, from New to Shipped">
+        </div>
+        <div class="rf-back"><b>Boxwell Supply</b><p>Boxwell Supply stocks the goods and ships them to the customers of all three shops. Their customers never read its name.</p></div>
+      </div>
     </div>
-    <p class="rf-note">These are real ResellerFront websites. The businesses are made up.</p>
+    <p class="rf-note">These are real ResellerFront screens. The businesses are made up.</p>
   </div>
 </section>
 
@@ -337,7 +413,7 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
     <h2>One workshop, many shopfronts</h2>
     <p class="rf-lead">Resellers sell under their own name. You keep one catalog, one list of orders and one place to change a page for everyone.</p>
     <ol class="rf-three">
-      <li><h3>You build it once</h3><p>Choose a starting setup for products, services, software or repairs. It fills in the pages, the request form and the steps of an order.</p></li>
+      <li><h3>You build it once</h3><p>Choose a starting setup for products, services, software or repairs. T-shirts and drop shipping start from products. It fills in the pages, the request form and the steps of an order.</p></li>
       <li><h3>Resellers make it theirs</h3><p>They choose a design, add a logo and change the words in their own portal. Parts they don't touch keep following your template.</p></li>
       <li><h3>Orders come to you</h3><p>Customers send requests on the reseller's website and follow them there. You see all of them in one list.</p></li>
     </ol>
@@ -347,30 +423,32 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
 <section id="demo" class="rf-sec rf-band">
   <div class="rf-w">
     <div class="rf-head">
-      <div><h2>Follow one order</h2><p class="rf-lead">The same order, as three people see it. Press the buttons and watch the other two change.</p></div>
-      <fieldset class="rf-seg rf-jsonly"><legend class="rf-hid">Show the demo</legend>
+      <div><h2>Follow one order</h2><p class="rf-lead">The same order, as three people see it. Press the buttons and watch the other two change. Each company sets its own steps.</p></div>
+      <div class="rf-demoset rf-jsonly"><div><label class="rf-lab" for="rf-dfirm">Company</label><select class="rf-in" id="rf-dfirm"><option value="print">Print shop</option><option value="tees">T-shirt printer</option><option value="repair">Repair shop</option><option value="drop">Drop shipper</option></select></div>
+      <fieldset class="rf-seg"><legend class="rf-hid">Plugin version</legend>
         <div class="rf-pick"><input type="radio" name="rf-ed" id="rf-d1" value="free"><label for="rf-d1">Free plugin</label></div>
         <div class="rf-pick"><input type="radio" name="rf-ed" id="rf-d2" value="pro" checked><label for="rf-d2">With Pro</label></div>
-      </fieldset>
+      </fieldset></div>
     </div>
     <div class="rf-order">
-      <article class="rf-view"><header><h3>The customer</h3><p>on maple.example.com</p></header><div class="rf-vb">
-        <div class="rf-f2"><div><label class="rf-lab" for="rf-item">Product</label><select class="rf-in" id="rf-item"><option>Business cards</option><option>Enamel mugs</option><option>Tote bags</option></select></div><div><label class="rf-lab" for="rf-qty">Quantity</label><input class="rf-in" id="rf-qty" type="number" min="1" max="99" value="2"></div></div>
+      <article class="rf-view"><header><h3>The customer</h3><p data-host>on maple.example.com</p></header><div class="rf-vb">
+        <div class="rf-f2"><div><label class="rf-lab" for="rf-item" data-what>Product</label><select class="rf-in" id="rf-item"><option>Business cards</option><option>Enamel mugs</option><option>Tote bags</option></select></div><div data-qty><label class="rf-lab" for="rf-qty">Quantity</label><input class="rf-in" id="rf-qty" type="number" min="1" max="99" value="2"></div></div>
         <div data-sent><p><span class="rf-state" data-status>New</span></p></div>
         <ol class="rf-prog" data-prog data-sent><li class="rf-on">New</li><li>Quoted</li><li>In production</li><li>Shipped</li></ol>
+        <p class="rf-sofa" data-slip hidden></p>
         <div class="rf-pro"><dl><dt>Price</dt><dd data-price>$118.00</dd><dt>Payment</dt><dd data-cpay>To pay</dd></dl></div>
         <button type="button" class="rf-btn rf-jsonly" data-send>Send the request</button>
       </div></article>
-      <article class="rf-view"><header><h3>The reseller</h3><p>Maple &amp; Main, in their portal</p></header><div class="rf-vb" aria-live="polite">
+      <article class="rf-view"><header><h3>The reseller</h3><p data-shopin>Maple &amp; Main, in their portal</p></header><div class="rf-vb" aria-live="polite">
         <p data-empty hidden>No requests yet.</p>
-        <div data-sent><p><b>Q-10046</b> <span class="rf-state rf-wait" data-ok>Not approved yet</span></p><p class="rf-sofa" data-line>Alex Reed: 2 × Business cards</p></div>
+        <div data-sent><p><b data-num>Q-10046</b> <span class="rf-state rf-wait" data-ok>Not approved yet</span></p><p class="rf-sofa" data-line>Alex Reed: 2 × Business cards</p></div>
         <div class="rf-pro" data-sent><dl><dt>Your price</dt><dd data-price>$118.00</dd><dt>Your cost</dt><dd data-cost>$64.00</dd><dt>You keep</dt><dd data-keep>$54.00</dd></dl><label class="rf-check rf-jsonly"><input type="checkbox" data-paid> My customer has paid</label></div>
         <button type="button" class="rf-btn rf-jsonly" data-approve data-sent>Approve this request</button>
       </div></article>
-      <article class="rf-view"><header><h3>You</h3><p>Pressworks Trade, in the owner portal</p></header><div class="rf-vb" aria-live="polite">
+      <article class="rf-view"><header><h3>You</h3><p data-owner>Pressworks Trade, in the owner portal</p></header><div class="rf-vb" aria-live="polite">
         <p data-empty hidden>Nothing to do. Send a request on the left.</p>
-        <div data-sent><p><b>Q-10046</b> <span class="rf-state" data-status>New</span></p><p class="rf-sofa" data-hold>Not approved yet</p></div>
-        <dl data-sent><dt>Reseller</dt><dd>Maple &amp; Main</dd><dt>Work</dt><dd data-work>2 × Business cards</dd></dl>
+        <div data-sent><p><b data-num>Q-10046</b> <span class="rf-state" data-status>New</span></p><p class="rf-sofa" data-hold>Not approved yet</p></div>
+        <dl data-sent><dt>Reseller</dt><dd data-shop>Maple &amp; Main</dd><dt>Work</dt><dd data-work>2 × Business cards</dd></dl>
         <div class="rf-pro" data-sent><dl><dt data-owel>They will owe you</dt><dd data-cost>$64.00</dd></dl></div>
         <button type="button" class="rf-btn rf-jsonly" data-next data-sent>Move to Quoted</button>
       </div></article>
@@ -428,6 +506,7 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t2"><label for="rf-t2">You change a page for everyone</label></div>
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t3"><label for="rf-t3">All orders in one list</label></div>
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t4"><label for="rf-t4">A customer follows an order</label></div>
+        <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t10"><label for="rf-t10">A customer mails in a repair</label></div>
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t5"><label for="rf-t5">A business signs up <span class="rf-tag rf-p">Pro</span></label></div>
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t6"><label for="rf-t6">A reseller sees their share <span class="rf-tag rf-p">Pro</span></label></div>
         <div class="rf-pick"><input type="radio" name="rf-tour" id="rf-t7"><label for="rf-t7">You list parts and labor <span class="rf-tag rf-p">Pro</span></label></div>
@@ -439,6 +518,7 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
         <figure class="rf-g2"><img src="assets/templates.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Page templates: a list with Home, Products, Request a quote and others, and how many websites use each"><figcaption>Each template says how many websites use it. A change reaches all of them, except words a reseller has rewritten.</figcaption></figure>
         <figure class="rf-g3"><img src="assets/requests.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Requests: seven requests from four resellers with their status"><figcaption>Search by name or number, or filter by status and reseller. Requests that still wait for a reseller's approval are marked.</figcaption></figure>
         <figure class="rf-g4"><img src="assets/track.webp" width="1440" height="900" loading="lazy" alt="Customer's page on the Maple &amp; Main website: the request is new, with four steps of progress and a Pay now button"><figcaption>The page carries the reseller's name and design. The link in the customer's email opens it, without an account.</figcaption></figure>
+        <figure class="rf-g10"><img src="assets/repair-slip.webp" width="1440" height="900" loading="lazy" alt="Repair page on the Echo &amp; Groove website: repair number, barcode and the address to send the turntable to"><figcaption>The customer prints this page and puts it in the box. The barcode is the repair number, and the address can name only the reseller.</figcaption></figure>
         <figure class="rf-g5"><img src="assets/pro-signup.webp" width="1440" height="900" loading="lazy" alt="Sign-up page: Become a reseller of Pressworks Trade, with business name, contact and what their customers need"><figcaption>A new reseller gets a private draft right away. You can approve by hand or from a link in your email.</figcaption></figure>
         <figure class="rf-g6"><img src="assets/pro-price.webp" width="1440" height="900" loading="lazy" alt="Reseller portal, one request: price 237 dollars, cost 124 dollars, you keep 113 dollars"><figcaption>The reseller can change the price for one customer. It can't go below your cost.</figcaption></figure>
         <figure class="rf-g7"><img src="assets/pro-parts.webp" width="1440" height="900" loading="lazy" alt="Owner portal, Price of the work: two parts, two hours and a total cost of 323 dollars"><figcaption>For work you have to look at first. The total is your cost to the reseller, who then sets the customer's price.</figcaption></figure>
@@ -542,6 +622,7 @@ main code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-
     <h2>Questions</h2>
     <div class="rf-faq">
       <details open><summary>Can customers find out who does the work?</summary><p>On a neutral or own domain, the website, its files and its emails use the reseller's name, and the privacy check looks for yours. The plugin can't hide return labels, text inside pictures, server names in email headers, or text that is also on your own website.</p></details>
+      <details><summary>Does it connect to suppliers or shipping companies?</summary><p>No. Each order shows you what to send and where. You pack it or order it from your supplier, and make the shipping label yourself. Then you move the order to the next step and can add a tracking number for the customer.</p></details>
       <details><summary>Do resellers need a WordPress account?</summary><p>No. They open their portal with a link sent to their email address, and see only their own website and requests.</p></details>
       <details><summary>Is the free plugin a trial?</summary><p>No. It has no time limit and no limit on resellers. It's open source under the GPL.</p></details>
       <details><summary>How finished is it?</summary><p>It's a preview, so try it on a test website first. It has run on a real cPanel server with MySQL. PayPal was tried in PayPal's test mode, and Stripe only against a simulation, so test card payments yourself before you rely on them.</p></details>
@@ -593,30 +674,45 @@ Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)i
   // One order, three views. Kept in memory only.
   var D=id('demo');
   if(D){
-    var goods={'Business cards':[59,32],'Enamel mugs':[89,46],'Tote bags':[95,52]},steps=['New','Quoted','In production','Shipped'],s;
+    // Goods: price and cost. Numbers, steps and words are the ones from the screenshots above.
+    var firms={
+      print:{owner:'Pressworks Trade',shop:'Maple & Main',host:'maple',who:'Alex Reed',num:'Q-10046',what:'Product',qty:2,send:'Send the request',steps:['New','Quoted','In production','Shipped'],goods:{'Business cards':[59,32],'Enamel mugs':[89,46],'Tote bags':[95,52]}},
+      tees:{owner:'Inkline Tees',shop:'Encore Tees',host:'encore',who:'Rosa Diaz',num:'T-10040',what:'Product',qty:40,send:'Send the order',steps:['New','Artwork ready','Printing','Shipped'],goods:{'Classic tee':[16,9],'Hoodie':[38,24],'Long sleeve':[22,13]}},
+      repair:{owner:'Fixwell Bench',shop:'Echo & Groove',host:'echo',who:'Maya Stone',num:'RMA-10042',what:'Device',qty:0,send:'Send the request',steps:['New','Received','In repair','Shipped back'],slip:'Send it to: Echo & Groove, PO Box 100, Springfield. Put the repair number in the box.',goods:{'Turntable':[140,85],'Cassette deck':[110,70],'Headphones':[65,38]}},
+      drop:{owner:'Boxwell Supply',shop:'Pine & Paddle',host:'pine',who:'Nina Hart',num:'S-10046',what:'Product',qty:4,send:'Send the order',steps:['New','Confirmed','Packed','Shipped'],goods:{'Steel bottle':[29,17],'Camp lantern':[48,31],'Daypack':[72,46]}}
+    },F=firms.print,steps=F.steps,s;
     var draw=function(){
-      var g=goods[id('rf-item').value],q=Math.max(1,Math.min(99,parseInt(id('rf-qty').value,10)||1)),what=q+' × '+id('rf-item').value;
+      var g=F.goods[id('rf-item').value],q=F.qty?Math.max(1,Math.min(99,parseInt(id('rf-qty').value,10)||1)):1,what=(F.qty?q+' × ':'')+id('rf-item').value;
       D.classList.toggle('rf-isfree',id('rf-d1').checked);
       all('[data-sent]',D).forEach(function(e){e.hidden=!s.sent});all('[data-empty]',D).forEach(function(e){e.hidden=s.sent});
       id('rf-item').disabled=id('rf-qty').disabled=s.sent;
       put(D,'[data-price]',usd(g[0]*q,1));put(D,'[data-cost]',usd(g[1]*q,1));put(D,'[data-keep]',usd((g[0]-g[1])*q,1));
-      put(D,'[data-cpay]',s.paid?'Paid':'To pay');put(D,'[data-status]',steps[s.step]);put(D,'[data-line]','Alex Reed: '+what);put(D,'[data-work]',what);
+      put(D,'[data-cpay]',s.paid?'Paid':'To pay');put(D,'[data-status]',steps[s.step]);put(D,'[data-line]',F.who+': '+what);put(D,'[data-work]',what);
       var ok=$('[data-ok]',D);ok.textContent=s.ok?'Approved':'Not approved yet';ok.classList.toggle('rf-wait',!s.ok);
-      put(D,'[data-hold]',s.ok?'Approved by Maple & Main':'Not approved yet');put(D,'[data-owel]',s.ok?'They owe you':'They will owe you');
+      put(D,'[data-hold]',s.ok?'Approved by '+F.shop:'Not approved yet');put(D,'[data-owel]',s.ok?'They owe you':'They will owe you');
       all('[data-prog] li',D).forEach(function(l,i){l.classList.toggle('rf-on',i<=s.step)});
       var a=$('[data-send]',D),b=$('[data-approve]',D),n=$('[data-next]',D);
-      a.disabled=s.sent;a.textContent=s.sent?'Sent':'Send the request';b.disabled=s.ok;b.textContent=s.ok?'Approved':'Approve this request';
+      a.disabled=s.sent;a.textContent=s.sent?'Sent':F.send;$('[data-slip]',D).hidden=!F.slip||!s.sent||s.step>0;b.disabled=s.ok;b.textContent=s.ok?'Approved':'Approve this request';
       n.disabled=!s.ok||s.step===3;n.textContent=s.step===3?'Finished':s.ok?'Move to '+steps[s.step+1]:'Waits for the reseller';
       $('[data-paid]',D).checked=s.paid;
     };
     var start=function(){s={sent:false,ok:false,step:0,paid:false};draw()};
+    var firm=function(k){
+      F=firms[k]||firms.print;steps=F.steps;id('rf-dfirm').value=k;
+      var it=id('rf-item');it.textContent='';Object.keys(F.goods).forEach(function(n){var o=document.createElement('option');o.textContent=n;it.appendChild(o)});
+      id('rf-qty').value=F.qty||1;$('[data-qty]',D).hidden=!F.qty;$('.rf-f2',D).classList.toggle('rf-one',!F.qty);
+      put(D,'[data-what]',F.what);put(D,'[data-host]','on '+F.host+'.example.com');put(D,'[data-shopin]',F.shop+', in their portal');put(D,'[data-shop]',F.shop);put(D,'[data-owner]',F.owner+', in the owner portal');put(D,'[data-num]',F.num);put(D,'[data-slip]',F.slip||'');
+      all('[data-prog] li',D).forEach(function(l,i){l.textContent=steps[i]});start();
+    };
+    id('rf-dfirm').addEventListener('change',function(e){firm(e.target.value)});
+    all('[name="rf-firm"]').forEach(function(x){x.addEventListener('change',function(){if(x.checked)firm(x.value)})});
     $('[data-send]',D).addEventListener('click',function(){s.sent=true;draw()});
     $('[data-approve]',D).addEventListener('click',function(){s.ok=true;draw()});
     $('[data-next]',D).addEventListener('click',function(){s.step=Math.min(3,s.step+1);draw()});
     $('[data-paid]',D).addEventListener('change',function(e){s.paid=e.target.checked;draw()});
     $('[data-reset]',D).addEventListener('click',start);
     ['rf-item','rf-qty','rf-d1','rf-d2'].forEach(function(x){id(x).addEventListener('input',draw);id(x).addEventListener('change',draw)});
-    start();
+    firm(($('[name="rf-firm"]:checked')||{value:'print'}).value);
   }
 
   // Who pays whom

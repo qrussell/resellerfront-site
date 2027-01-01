@@ -20,13 +20,16 @@ await Promise.all([1440,1280,1024,981,980,861,860,761,760,390,360,320].map(async
 const p=await open(1280);const T=s=>p.textContent(s);
 await p.click('.rf-theme');ok(await p.evaluate(()=>gpTheme.get())==='light','switch');await p.click('.rf-theme');await p.reload();ok(await p.evaluate(()=>gpTheme.get())==='dark','remembered');
 await p.evaluate(()=>dispatchEvent(new CustomEvent('igp:scheme',{detail:{scheme:'light'}})));ok((await p.getAttribute('html','data-theme'))==='light','embed event');
-for(const i of[2,3,4]){await p.check('#rf-s'+i);await p.waitForTimeout(450);ok(await p.evaluate(i=>[...document.querySelectorAll('.rf-pane img')].findIndex(x=>getComputedStyle(x).visibility==='visible')===i-1,i),'shop '+i)}
+for(const[f,n]of[[1,5],[2,4],[3,4],[4,4]]){await p.check('#rf-firm'+f);ok(await p.locator('.rf-firm:visible').count()===1&&await p.locator('.rf-firm-'+f).isVisible(),'company '+f);
+  for(let i=n-1;i>=0;i--){const k=i||n;await p.check(`#rf-s${f}${i}`);const g=p.locator(`.rf-firm-${f} .rf-pane img`);ok(await p.locator(`.rf-firm-${f} .rf-pane img:visible`).count()===1&&await g.nth(k-1).isVisible(),`shop ${f}.${i}`);ok(await g.nth(k-1).evaluate(e=>e.decode().then(()=>e.naturalWidth===1440)),`picture ${f}.${i}`)}
+  await p.check(`#rf-s${f}0`);ok(await p.locator(`.rf-firm-${f} .rf-awn`).evaluate(e=>getComputedStyle(e).backgroundImage!=='none'),'awning behind the counter '+f);const V=await p.inputValue('#rf-dfirm');ok(V===['print','tees','repair','drop'][f-1],'demo follows the company',V);await p.click('[data-send]');ok(await p.locator('[data-slip]').isVisible()===(f===3),'address to send a repair to');ok(await p.locator('[data-qty]').isVisible()===(f!==3),'quantity');await p.click('[data-approve]');for(let i=0;i<3;i++)await p.click('[data-next]');ok((await p.textContent('#demo [data-status]'))===(f===3?'Shipped back':'Shipped'),'last step '+f)}
+await p.selectOption('#rf-dfirm','print');
 ok(await p.locator('#demo [data-empty]').first().isVisible(),'demo starts empty');ok(!await p.locator('#demo [data-sent]:visible').count(),'nothing sent at first');ok(!await p.locator('#rf-pctrow').isVisible(),'no percentage at first');
 await p.selectOption('#rf-item','Enamel mugs');await p.fill('#rf-qty','3');await p.click('[data-send]');ok((await T('#demo [data-keep]'))==='$129.00','share',await T('#demo [data-keep]'));ok(await p.isDisabled('[data-next]'),'waits for approval');
 await p.click('[data-approve]');for(let i=0;i<3;i++)await p.click('[data-next]');ok((await T('#demo [data-status]'))==='Shipped','shipped');await p.check('[data-paid]');ok((await T('[data-cpay]'))==='Paid','paid');
 await p.check('#rf-d1');ok(!await p.locator('#demo .rf-pro').first().isVisible(),'free view');await p.click('[data-reset]');ok(await p.isEnabled('[data-send]'),'start over');
 await p.check('#rf-ff');ok(!await p.locator('#features [data-k=pro]').isVisible(),'filter free');await p.check('#rf-fp');ok(!await p.locator('#features [data-k=free]').first().isVisible(),'filter pro');
-for(let i=1;i<=9;i++){await p.check('#rf-t'+i);ok(await p.locator('.rf-shots figure:visible').count()===1&&await p.locator('.rf-g'+i).isVisible(),'screen '+i)}
+for(let i=1;i<=10;i++){await p.check('#rf-t'+i);ok(await p.locator('.rf-shots figure:visible').count()===1&&await p.locator('.rf-g'+i).isVisible(),'screen '+i)}
 const set=(s,v)=>p.locator(s).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v);
 await p.check('#rf-w3');await set('#rf-p',200);await set('#rf-k',10);await set('#rf-n',5);ok((await T('#rf-v3'))==='$20'&&(await T('#rf-v4'))==='$900','percentage',await T('#rf-v4'));
 await p.check('#rf-w1');await set('#rf-c',250);ok((await T('#rf-v1'))==='$250','price not below cost');
